@@ -21,7 +21,7 @@ DEFAULT_BASE_URL = "https://legaldocs-public.hitechcloud.vn/v1/open"
 ENV_URL = "HITECHCLOUD_LEGALDOCS_URL"
 ENV_KEY = "HITECHCLOUD_LEGALDOCS_KEY"
 ENV_SECRET = "HITECHCLOUD_LEGALDOCS_SECRET"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 USER_AGENT = f"hitechcloud-legaldocs-python/{VERSION}"
 RETRYABLE_STATUS = frozenset({429, 502, 503, 504})
 
