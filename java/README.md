@@ -1,6 +1,6 @@
 # HiTechCloud Legal Docs — Java SDK
 
-Maven coordinates: `vn.hitechcloud:hitechcloud-legaldocs:0.1.0` (Java 17+).
+Maven coordinates: `vn.hitechcloud:hitechcloud-legaldocs:0.2.0` (Java 17+).
 
 ```java
 LegaldocsClient client = ClientOptions.builder()

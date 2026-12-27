@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud Legal Docs. Async (Tokio + reqwest with rustls
 
 ```toml
 [dependencies]
-hitechcloud-legaldocs = "0.1"
+hitechcloud-legaldocs = "0.2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
