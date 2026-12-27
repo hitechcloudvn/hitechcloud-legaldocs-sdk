@@ -7,7 +7,7 @@
 
 Xuất bản văn bản pháp lý có phiên bản (điều khoản, chính sách bảo mật…) và ghi nhận việc người dùng chấp nhận kèm biên nhận kiểm chứng được từ máy chủ của bạn.
 
-Bộ SDK chính thức cho **HiTechCloud Legal Docs** bằng 8 ngôn ngữ: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust. Gồm 3 endpoint trong 2 nhóm, sinh từ cùng một manifest nên mọi ngôn ngữ hoạt động giống nhau.
+Bộ SDK chính thức cho **HiTechCloud Legal Docs** bằng 11 ngôn ngữ: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. Gồm 3 endpoint trong 2 nhóm, sinh từ cùng một manifest nên mọi ngôn ngữ hoạt động giống nhau.
 
 | | |
 |---|---|
@@ -28,18 +28,21 @@ Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu c
 
 ## Cài đặt
 
-Gói được build và đính kèm trong từng [GitHub release](https://github.com/hitechcloudvn/hitechcloud-legaldocs-sdk/releases); gói PHP có trên Packagist, crate Rust có trên crates.io; việc đăng lên npm, PyPI, Maven Central, NuGet, RubyGems đã chuẩn bị sẵn và sẽ bật khi có token registry.
+Gói được build và đính kèm trong từng [GitHub release](https://github.com/hitechcloudvn/hitechcloud-legaldocs-sdk/releases); gói PHP có trên Packagist, crate Rust có trên crates.io, gói Kotlin có trên GitHub Packages, gói Swift dùng thẳng qua tag git; việc đăng lên npm, PyPI, Maven Central, NuGet, RubyGems, pub.dev đã chuẩn bị sẵn và sẽ bật khi có tài khoản/token registry.
 
 | Ngôn ngữ | Cài đặt |
 |---|---|
-| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-legaldocs-sdk/releases/download/v0.1.0/hitechcloud-legaldocs-0.1.0.tgz` |
-| Python 3.10+ | `pip install "hitechcloud-legaldocs @ git+https://github.com/hitechcloudvn/hitechcloud-legaldocs-sdk@v0.1.0#subdirectory=python"` |
-| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-legaldocs-sdk/go@v0.1.0` |
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-legaldocs-sdk/releases/download/v0.2.0/hitechcloud-legaldocs-0.2.0.tgz` |
+| Python 3.10+ | `pip install "hitechcloud-legaldocs @ git+https://github.com/hitechcloudvn/hitechcloud-legaldocs-sdk@v0.2.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-legaldocs-sdk/go@v0.2.0` |
 | PHP 8.1+ | `composer require hitechcloud/legaldocs-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/legaldocs-sdk)) |
-| Java 17+ | tải `hitechcloud-legaldocs-0.1.0.jar` trong release (Maven `vn.hitechcloud:hitechcloud-legaldocs:0.1.0` khi đã đăng) |
-| C# / .NET 8 | tải `HiTechCloud.Legaldocs.0.1.0.nupkg` trong release (`dotnet add package HiTechCloud.Legaldocs` khi đã đăng) |
-| Ruby 3.1+ | `gem "hitechcloud-legaldocs", git: "https://github.com/hitechcloudvn/hitechcloud-legaldocs-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
+| Java 17+ | tải `hitechcloud-legaldocs-0.2.0.jar` trong release (Maven `vn.hitechcloud:hitechcloud-legaldocs:0.2.0` khi đã đăng) |
+| C# / .NET 8 | tải `HiTechCloud.Legaldocs.0.2.0.nupkg` trong release (`dotnet add package HiTechCloud.Legaldocs` khi đã đăng) |
+| Ruby 3.1+ | `gem "hitechcloud-legaldocs", git: "https://github.com/hitechcloudvn/hitechcloud-legaldocs-sdk", tag: "v0.2.0", glob: "ruby/*.gemspec"` |
 | Rust (stable) | `cargo add hitechcloud-legaldocs` ([crates.io](https://crates.io/crates/hitechcloud-legaldocs)) |
+| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-legaldocs-kotlin:0.2.0")` từ GitHub Packages ([cấu hình](kotlin/README.md#install); Maven Central khi đã đăng) |
+| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-legaldocs-sdk.git", from: "0.2.0")`, product `HiTechCloudLegaldocs` |
+| Dart 3.3+ / Flutter | `hitechcloud_legaldocs: {git: {url: https://github.com/hitechcloudvn/hitechcloud-legaldocs-sdk.git, path: dart, ref: v0.2.0}}` (`dart pub add hitechcloud_legaldocs` khi đã lên pub.dev) |
 
 Ví dụ nhanh cho từng ngôn ngữ có trong [README.md](README.md#quick-start) và thư mục `examples/` của mỗi ngôn ngữ.
 
