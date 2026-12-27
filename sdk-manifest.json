@@ -1,0 +1,106 @@
+{
+  "key": "legaldocs",
+  "title": "HiTechCloud Legal Docs",
+  "summary_en": "Publish versioned legal documents (terms, privacy policy…) and record per-user acceptances with verifiable receipts from your own servers.",
+  "summary_vi": "Xuất bản văn bản pháp lý có phiên bản (điều khoản, chính sách bảo mật…) và ghi nhận việc người dùng chấp nhận kèm biên nhận kiểm chứng được từ máy chủ của bạn.",
+  "products": [],
+  "portal": "https://legaldocs.hitechcloud.vn",
+  "docs": null,
+  "base_url": "https://legaldocs-public.hitechcloud.vn/v1/open",
+  "env_prefix": "HITECHCLOUD_LEGALDOCS",
+  "auth": {
+    "type": "bearer",
+    "key_hint": "ldk_<random>"
+  },
+  "idempotency_header": null,
+  "error_format": "{\"error\":\"<code>\"[,\"detail\":\"<field>\"]}  (bad_api_key 401, tenant_suspended 423, rate_limited/monthly_quota_reached 429, bad_slug/bad_version/field_required/field_too_long 400, document_not_found 404)",
+  "endpoints": [
+    {
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "id": "listDocuments",
+      "group": "documents",
+      "method": "GET",
+      "path": "/documents",
+      "summary_en": "Active documents with their current version: slug, kind, lang, current_version, verify_code, title, effective_at, sha256, url, pdf_url.",
+      "summary_vi": "Văn bản đang hiệu lực và phiên bản hiện hành: slug, kind, lang, current_version, verify_code, title, effective_at, sha256, url, pdf_url."
+    },
+    {
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "document",
+          "type": "string",
+          "required": true,
+          "description": "Document slug ([a-z0-9-], ≤64)"
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "required": true,
+          "description": "Your user identifier (≤190; stored sealed + keyed index)"
+        },
+        {
+          "name": "version",
+          "type": "integer",
+          "required": false,
+          "description": "Accepted version (default: current)"
+        },
+        {
+          "name": "ip",
+          "type": "string",
+          "required": false,
+          "description": "End-user IP (≤45; default: caller IP)"
+        },
+        {
+          "name": "user_agent",
+          "type": "string",
+          "required": false,
+          "description": "End-user User-Agent (≤400)"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "id": "recordAcceptance",
+      "group": "acceptances",
+      "method": "POST",
+      "path": "/acceptances",
+      "summary_en": "Record that a subject accepted a document version; returns {receipt, document, version, verify_code, content_sha256, accepted_at, proof}.",
+      "summary_vi": "Ghi nhận chủ thể đã chấp nhận một phiên bản văn bản; trả {receipt, document, version, verify_code, content_sha256, accepted_at, proof}."
+    },
+    {
+      "query": [
+        {
+          "name": "subject",
+          "required": true,
+          "type": "string",
+          "description": "Your user identifier"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "id": "getSubjectStatus",
+      "group": "acceptances",
+      "method": "GET",
+      "path": "/subjects",
+      "summary_en": "Acceptance status of one subject for every active document: slug, current_version, accepted_version, accepted_at, up_to_date.",
+      "summary_vi": "Trạng thái chấp nhận của một chủ thể với từng văn bản: slug, current_version, accepted_version, accepted_at, up_to_date."
+    }
+  ],
+  "webhook": null,
+  "rate_limits_en": "120 requests/min per API key (429 rate_limited); plan quota 100,000 acceptances/month (429 monthly_quota_reached).",
+  "rate_limits_vi": "120 yêu cầu/phút mỗi khoá (429 rate_limited); gói 100.000 lượt chấp nhận/tháng (429 monthly_quota_reached).",
+  "sandbox": false
+}
