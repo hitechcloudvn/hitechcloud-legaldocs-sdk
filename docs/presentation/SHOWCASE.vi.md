@@ -14,7 +14,6 @@ Tải về: [PowerPoint](hitechcloud-legaldocs-sdk-vi.pptx) · [PDF](hitechcloud
 | --- | --- |
 | Ô đánh dấu chỉ lưu được giá trị true | Mỗi lần chấp nhận ghi rõ phiên bản văn bản và trả về biên nhận |
 | Không biết ai chưa chấp nhận điều khoản mới | getSubjectStatus cho biết ngay với từng người dùng |
-| Đoạn mã gọi API chép từ wiki rồi mỗi nơi sửa một kiểu | Mỗi ngôn ngữ có client kèm kiểm thử, sinh từ cùng một manifest |
 | Gặp mã 429 là cả script dừng | Client chờ theo Retry-After rồi thử lại, tối đa 3 lần |
 
 ## Ba lời gọi, một bản ghi

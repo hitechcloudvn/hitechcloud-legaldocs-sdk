@@ -14,7 +14,6 @@ Download: [PowerPoint](hitechcloud-legaldocs-sdk-en.pptx) · [PDF](hitechcloud-l
 | --- | --- |
 | A checkbox stores true and nothing else | Each acceptance records the document version and returns a receipt |
 | Nobody knows who still has to accept the new terms | getSubjectStatus tells you for one user |
-| Request code is copied from a wiki page and slowly diverges | A tested client per language, all generated from the same manifest |
 | A 429 answer stops the whole script | The client waits for Retry-After and tries again, up to 3 times |
 
 ## Three calls, one record
